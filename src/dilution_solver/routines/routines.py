@@ -253,10 +253,10 @@ def create_sequential_dilutions(
     -------
     (new_stock_volumes, new_stock_concs, diluted_stocks):
         tuple[Array2[np.float64], Array1[np.float64], list[int]]
-        A new stock pipetting scheme, with additional columns for the new stock
+        A new stock pipetting sch eme, with additional columns for the new stock
         solutions required. The new stock concentrations, with diluted stocks
         appended. The indices of which stocks are required to be diluted (from
-        the original stock array).
+        the original stockarray).
     """
     new_stock_volumes = stock_volumes.copy()
     new_stock_concs = stock_concs.copy()
@@ -264,8 +264,8 @@ def create_sequential_dilutions(
 
     for i in range(0, stock_volumes.shape[1]):
         # First, find volumes which are lower than min_volume
-        too_low = stock_volumes[:, i] < min_volume
-
+        too_low = (stock_volumes[:, i] < min_volume) & (stock_volumes[:, i] > 0)
+        
         # TODO: account for not having to update all stocks for all unfeasible
         # samples - target the specific volumes, rather than the whole sample.
         if np.any(too_low):

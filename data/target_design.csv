@@ -1,0 +1,6 @@
+sample_name,SDS_volume,CTAB_volume,OTAB_volume,SDS_diluted_volume,CTAB_diluted_volume,SDS_concentration,CTAB_concentration,OTAB_concentration,solvent
+test_01,0.5,0.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+test_02,0.0,0.5,0.0,0.02,0.0,0.10000000000000002,0.0,0.0,0.48
+test_03,0.0,0.0,0.5,0.02,0.0,0.10000000000000002,0.0,50.0,0.48
+test_04,0.5,0.0,0.0,0.0,0.02,0.0,0.001,0.0,0.48
+test_05,0.0,0.0,0.0,0.02,0.02,0.10000000000000002,0.001,0.0,0.96

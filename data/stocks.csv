@@ -1,5 +1,4 @@
 stock_name,concentration,lower_bound,upper_bound
-stock_01,0.2,0.001,4.0
-stock_02,0.4,0.001,4.0
-stock_03,0.5,0.001,4.0
-stock_04,0.4,0.001,4.0
+SDS,30,0.00001,30
+CTAB,2,0.00001,2
+OTAB,100,0.00001,100
