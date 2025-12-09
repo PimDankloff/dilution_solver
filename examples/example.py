@@ -79,34 +79,39 @@ def create_volume_output(design):
 def main():
     # Specify input information
     exp_code = "EXP001"
-    df = pd.read_csv("data/experiment_design.csv")
+    df = pd.read_csv("data/experiment_design_pim.csv")
 
     conc_df = df.drop(columns=["sample_name", "label", "volume"])
+    vol_df = df["volume"]
 
     # Figure out how much each of the samples assigned source must be added to
     # the target samples to create the desired concentrations
-    stock_df = conc_df[df.label == "stock"]
-    stock_concentrations = stock_df.to_numpy()
-    stock_voumes = stock_df.volume.to_numpy()
-    stock_labels = stock_df.sample_name.to_list()
+    stock_df_c = conc_df[df.label == "stock"]
+    stock_df_v = vol_df[df.label == "stock"]
 
-    target_df = conc_df[df.label == "sample"]
-    target_concentrations = target_df.to_numpy()
-    target_volumes = target_df.volume.to_numpy()
-    target_labels = target_df.sample_name.to_list()
-
+    stock_concentrations = stock_df_c.to_numpy()
+    stock_volumes = stock_df_v.to_numpy()
+    stock_labels = df[df.label == "stock"].sample_name.to_list()
+    
+    target_df_c = conc_df[df.label == "sample"]
+    target_df_v = vol_df[df.label == "sample"]
+    
+    target_concentrations = target_df_c.to_numpy()
+    target_volumes = target_df_v.to_numpy()
+    target_labels = df[df.label == "sample"].sample_name.to_list()
+    
     # Create lower and upper bounds for the source concentrations
     ## (Could also be stored in a separate file)
-    source_bounds = [(0.001, 4.0) for _ in range(stock_concentrations.shape[1])]
+    source_bounds = [(0, 1), (0, 10)]
 
     # Create a list of possible transfer volumes
     ## This should be a list of all available volumes which can be transferred
     ## by the apparatus available for the experiment.
-    possible_transfer_volumes = [0.005]
+    possible_transfer_volumes = [0.002]
 
     design = Design(
         stock_concentrations,
-        stock_voumes,
+        stock_volumes,
         stock_labels,
         source_bounds,
         target_concentrations,
