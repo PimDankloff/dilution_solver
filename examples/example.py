@@ -22,7 +22,7 @@ def run_from_files():
     target_df = pd.read_csv("data/targets.csv")
     targets_c = target_df.drop(columns=["sample_name", "volume"]).to_numpy()
     targets_v = target_df.volume.to_numpy()
-
+    #! feasible
     stock_concs = validate_or_optimize(stock_c, targets_c, targets_v, bounds)
 
     stock_volumes, solvent_volumes = calculate_stock_volumes(

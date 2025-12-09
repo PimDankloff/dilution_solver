@@ -12,7 +12,7 @@ def main():
     exp_code = "VPR001"
     ranges = pd.read_csv("data/sample_ranges.csv")
 
-    # Generate the design
+    # Generate the design #! this lines 
     low = ranges.lower_bound.to_numpy()
     high = ranges.upper_bound.to_numpy()
     scaled_design = doe.box_behnken_design(low, high)
